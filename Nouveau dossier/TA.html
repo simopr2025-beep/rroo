@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Order Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+/* ===== BODY ===== */
+body{
+  min-height:100vh;
+  background:#f4f6f8;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* ===== FORM BOX ===== */
+.form-box{
+  background:#fff;
+  width:100%;
+  max-width:420px;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.1);
+  animation: slideUp 1s ease;
+}
+
+/* ===== TITLE ===== */
+.form-box h2{
+  text-align:center;
+  margin-bottom:25px;
+  color:#0066ff;
+}
+
+/* ===== INPUT GROUP ===== */
+.input-group{
+  position:relative;
+  margin-bottom:20px;
+}
+
+.input-group input{
+  width:100%;
+  padding:14px 15px;
+  border-radius:10px;
+  border:2px solid #e0e0e0;
+  outline:none;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.input-group input:focus{
+  border-color:#0066ff;
+}
+
+/* ===== BUTTON ===== */
+button{
+  width:100%;
+  padding:14px;
+  background:linear-gradient(135deg,#0066ff,#00c6ff);
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(0,102,255,0.4);
+}
+
+/* ===== ANIMATION ===== */
+@keyframes slideUp{
+  from{
+    transform:translateY(60px);
+    opacity:0;
+  }
+  to{
+    transform:translateY(0);
+    opacity:1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+  <h2>طلب الشراء</h2>
+
+  <div class="input-group">
+    <input type="text" id="nom" placeholder="Nom" required>
+  </div>
+
+  <div class="input-group">
+    <input type="text" id="prenom" placeholder="Prénom" required>
+  </div>
+
+  <div class="input-group">
+    <input type="tel" id="tel" placeholder="Téléphone" required>
+  </div>
+
+  <div class="input-group">
+    <input type="email" id="email" placeholder="Email" required>
+  </div>
+
+  <div class="input-group">
+    <input type="password" id="password" placeholder="Password" required>
+  </div>
+
+  <button onclick="sendOrder()">Acheter</button>
+</div>
+
+<script>
+function sendOrder(){
+  const nom = document.getElementById("nom").value;
+  const prenom = document.getElementById("prenom").value;
+  const tel = document.getElementById("tel").value;
+  const email = document.getElementById("email").value;
+
+  if(!nom || !prenom || !tel || !email){
+    alert("عمر جميع الخانات");
+    return;
+  }
+
+  const message =
+`طلب شراء جديد:
+Nom: ${nom}
+Prénom: ${prenom}
+Téléphone: ${tel}
+Email: ${email}`;
+
+  // 🔥 WhatsApp (بدل الرقم ديالك)
+  const phoneNumber = "2126........."; // حط رقمك هنا
+  const whatsappURL =
+`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappURL, "_blank");
+}
+</script>
+
+</body>
+</html>
